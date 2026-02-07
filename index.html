@@ -96,6 +96,7 @@
             width: 100%;
             height: 100%;
             backface-visibility: hidden;
+            -webkit-backface-visibility: hidden; /* Fix for mobile */
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
@@ -104,6 +105,7 @@
             border: 1px solid #f3e8ff;
             box-shadow: inset 0 0 30px rgba(0,0,0,0.02);
             background-image: linear-gradient(to right, rgba(0,0,0,0.03) 0%, rgba(255,255,255,0) 5%);
+            transform: rotateY(0deg) translateZ(0.5px); /* Push front slightly forward */
         }
 
         @media (min-width: 768px) {
@@ -117,7 +119,8 @@
             width: 100%;
             height: 100%;
             backface-visibility: hidden;
-            transform: rotateY(180deg);
+            -webkit-backface-visibility: hidden; /* Fix for mobile */
+            transform: rotateY(180deg) translateZ(0.5px); /* Push back slightly forward relative to its facing */
             background: #fdfcf8;
             border: 1px solid #e9d5ff;
             background-image: repeating-linear-gradient(45deg, #fafafa 25%, transparent 25%, transparent 75%, #fafafa 75%, #fafafa), repeating-linear-gradient(45deg, #fafafa 25%, #fdfcf8 25%, #fdfcf8 75%, #fafafa 75%, #fafafa);
