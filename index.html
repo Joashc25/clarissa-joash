@@ -55,10 +55,16 @@
         /* Book Structure - Single Page Stack */
         .book-container {
             perspective: 2500px;
-            width: 90vw;
-            max-width: 500px; 
-            height: 70vh; /* Slightly reduced to ensure buttons fit under */
-            max-height: 700px;
+            
+            /* FIX FOR WARPING: Enforce a consistent book aspect ratio */
+            aspect-ratio: 5 / 7.5;
+            
+            /* Sizing Logic: Try to be 70vh tall, but limit width so it doesn't overflow mobile screens */
+            height: 70vh;
+            width: auto;
+            max-width: 85vw;
+            
+            max-height: 750px;
             position: relative;
             z-index: 10;
             transition: height 0.3s ease;
@@ -67,6 +73,8 @@
         @media (min-width: 768px) {
             .book-container {
                 height: 80vh;
+                /* On desktop, we can let it be a bit wider relative to height if needed, but keeping aspect ratio is safer */
+                max-width: 600px;
             }
         }
 
@@ -100,12 +108,13 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            padding: 2rem 1.5rem; 
+            padding: 1.5rem 1rem; /* Slightly reduced padding for mobile consistency */
             background: #fff;
             border: 1px solid #f3e8ff;
             box-shadow: inset 0 0 30px rgba(0,0,0,0.02);
             background-image: linear-gradient(to right, rgba(0,0,0,0.03) 0%, rgba(255,255,255,0) 5%);
             transform: rotateY(0deg) translateZ(0.5px); /* Push front slightly forward */
+            overflow: hidden; /* Prevent spillover */
         }
 
         @media (min-width: 768px) {
@@ -151,8 +160,8 @@
             pointer-events: auto;
             background: rgba(255,255,255,0.7);
             backdrop-filter: blur(4px);
-            width: 2rem;
-            height: 2rem;
+            width: 1.5rem;
+            height: 1.5rem;
             padding: 0;
             border-radius: 50%;
             display: flex;
@@ -207,7 +216,7 @@
                 height: 160px;
             }
             .page-content {
-                padding: 1.5rem 1.25rem;
+                padding: 1.5rem 1rem;
             }
         }
 
@@ -461,8 +470,8 @@
     </div>
 
     <div class="nav-controls">
-        <button id="prevBtn" onclick="prevPage()" class="nav-btn" disabled><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
-        <button id="nextBtn" onclick="nextPage()" class="nav-btn"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        <button id="prevBtn" onclick="prevPage()" class="nav-btn" disabled><i data-lucide="arrow-left" class="w-3 h-3"></i></button>
+        <button id="nextBtn" onclick="nextPage()" class="nav-btn"><i data-lucide="arrow-right" class="w-3 h-3"></i></button>
     </div>
 
     <script>
