@@ -20,15 +20,54 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* Falling Petals Animation (Global) */
+        #petal-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50; /* Above the book */
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            /* Background color is now set via JS for variety */
+            /* Realistic petal shape */
+            border-radius: 10% 80% 0% 80%;
+            opacity: 0.8;
+            box-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+            animation: fall linear infinite, sway ease-in-out infinite alternate;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; transform: rotate(0deg) translateX(0); }
+            100% { top: 110%; transform: rotate(360deg) translateX(50px); }
+        }
+
+        @keyframes sway {
+            0% { transform: translateX(0) rotate(0deg); }
+            100% { transform: translateX(30px) rotate(45deg); }
+        }
+
         /* Book Structure - Single Page Stack */
         .book-container {
             perspective: 2500px;
             width: 90vw;
-            max-width: 500px; /* Constrained width for portrait book feel */
-            height: 85vh;
+            max-width: 500px; 
+            height: 75vh; 
             max-height: 750px;
             position: relative;
             z-index: 10;
+            transition: height 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .book-container {
+                height: 85vh;
+            }
         }
 
         .book {
@@ -39,7 +78,7 @@
         }
 
         .page {
-            width: 100%; /* Full width for single page view */
+            width: 100%; 
             height: 100%;
             position: absolute;
             top: 0;
@@ -49,7 +88,7 @@
             transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
             cursor: pointer;
             background-color: white;
-            border-radius: 4px; /* Slight rounding for paper effect */
+            border-radius: 4px; 
         }
 
         .page-content {
@@ -60,12 +99,17 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            padding: 2.5rem 2rem;
+            padding: 2rem 1.5rem; 
             background: #fff;
             border: 1px solid #f3e8ff;
             box-shadow: inset 0 0 30px rgba(0,0,0,0.02);
-            /* Decorative binding shadow on left edge */
             background-image: linear-gradient(to right, rgba(0,0,0,0.03) 0%, rgba(255,255,255,0) 5%);
+        }
+
+        @media (min-width: 768px) {
+            .page-content {
+                padding: 2.5rem 2rem;
+            }
         }
 
         .page-back {
@@ -76,46 +120,59 @@
             transform: rotateY(180deg);
             background: #fdfcf8;
             border: 1px solid #e9d5ff;
-            /* Simple texture for back of page */
             background-image: repeating-linear-gradient(45deg, #fafafa 25%, transparent 25%, transparent 75%, #fafafa 75%, #fafafa), repeating-linear-gradient(45deg, #fafafa 25%, #fdfcf8 25%, #fdfcf8 75%, #fafafa 75%, #fafafa);
             background-position: 0 0, 10px 10px;
             background-size: 20px 20px;
         }
 
-        /* Page Folding Effect */
         .page.flipped {
             transform: rotateY(-180deg);
         }
 
         .font-sans { font-family: 'Montserrat', sans-serif; }
         
-        /* Lilac Palette Typography */
         h1, h2, h3 { color: #a78bfa; line-height: 1.1; }
 
-        /* Navigation Buttons */
         .nav-controls {
             position: fixed;
-            bottom: 2rem;
+            bottom: 1.5rem;
             display: flex;
-            gap: 1.5rem;
+            gap: 1rem;
             z-index: 100;
+            width: 100%;
+            justify-content: center;
+            pointer-events: none; 
         }
 
         .nav-btn {
-            background: rgba(255,255,255,0.9);
+            pointer-events: auto;
+            background: rgba(255,255,255,0.95);
             backdrop-filter: blur(8px);
-            padding: 0.75rem 2rem;
+            padding: 0.5rem 1.25rem;
             border-radius: 9999px;
             font-family: 'Montserrat', sans-serif;
             text-transform: uppercase;
-            letter-spacing: 0.2em;
-            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            font-size: 0.65rem;
             font-weight: 600;
             border: 1px solid #ddd6fe;
             color: #a78bfa;
             transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(167, 139, 250, 0.1);
+            box-shadow: 0 4px 15px rgba(167, 139, 250, 0.15);
         }
+
+        @media (min-width: 768px) {
+            .nav-controls {
+                bottom: 2rem;
+                gap: 1.5rem;
+            }
+            .nav-btn {
+                padding: 0.75rem 2rem;
+                font-size: 0.75rem;
+                letter-spacing: 0.2em;
+            }
+        }
+
         .nav-btn:hover:not(:disabled) { 
             background: #a78bfa; 
             color: white; 
@@ -126,7 +183,6 @@
             cursor: not-allowed;
         }
 
-        /* Soft Lilac Cover styling */
         .cover-style {
             background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
             border: 6px solid #fff;
@@ -135,9 +191,9 @@
 
         .illustration-box {
             width: 100%;
-            height: 240px;
+            height: 180px; 
             background: #fdfaff;
-            border-radius: 2rem;
+            border-radius: 1.5rem;
             margin-top: auto;
             display: flex;
             align-items: center;
@@ -146,12 +202,19 @@
             flex-shrink: 0;
         }
 
+        @media (min-width: 768px) {
+            .illustration-box {
+                height: 240px;
+                border-radius: 2rem;
+            }
+        }
+
         @media (max-height: 700px) {
             .illustration-box {
-                height: 180px;
+                height: 160px;
             }
             .page-content {
-                padding: 2rem 1.5rem;
+                padding: 1.5rem 1.25rem;
             }
         }
 
@@ -178,6 +241,9 @@
 </head>
 <body class="p-4">
 
+    <!-- Container for falling petals -->
+    <div id="petal-container"></div>
+
     <div class="book-container">
         <div class="book" id="book">
             
@@ -186,7 +252,7 @@
             <!-- 8. Back Cover -->
             <div class="page" id="page8" style="z-index: 1;">
                 <div class="page-content cover-style flex items-center justify-center border-l-8 border-purple-50 relative overflow-hidden">
-                    <div class="text-center p-4 relative z-10">
+                    <div class="text-center p-4 relative z-10 pt-20">
                         <i data-lucide="sparkles" class="w-16 h-16 mx-auto mb-6 opacity-70 text-purple-400"></i>
                         <h2 class="text-5xl italic text-purple-600">Our Next Chapter</h2>
                         <p class="text-xs uppercase tracking-[0.5em] mt-8 opacity-40 font-bold">Clarissa & Joash • 2026</p>
@@ -201,7 +267,10 @@
                     <h3 class="text-4xl italic mb-6">Sweet Dreams</h3>
                     <div class="space-y-4 text-lg text-gray-600">
                         <p>Visit <a href="https://sweethomeweddings.co.za/accommodations/" target="_blank" class="text-purple-500 underline font-semibold">this site</a> for accommodation at Sweethome.</p>
-                        <p class="text-xs uppercase tracking-widest text-purple-400 pt-4 font-bold border-t border-purple-50">Recommended B&Bs within 5km:</p>
+                        <p class="text-xs uppercase tracking-widest text-purple-400 pt-4 font-bold border-t border-purple-50">
+                            Recommended B&Bs within 5km:
+                            <span class="block font-normal normal-case text-sm md:text-base opacity-90 mt-2 text-purple-500">Click on the below links</span>
+                        </p>
                         <ul class="space-y-2 font-sans font-medium text-[10px] tracking-wider uppercase">
                             <li class="flex items-center gap-3">
                                 <div class="w-1.5 h-1.5 bg-purple-200 rounded-full"></div> 
@@ -223,7 +292,8 @@
                     </div>
                     <!-- Final Call to Action -->
                     <div class="mt-auto pt-6 border-t border-purple-100 text-center">
-                        <p class="italic text-2xl text-purple-400 mb-6">Will you help us write the next page?</p>
+                        <p class="italic text-2xl text-purple-400 mb-2">Will you help us write the next page?</p>
+                        <p class="font-sans text-[10px] tracking-widest uppercase text-purple-300">Formal invite to follow</p>
                     </div>
                 </div>
                 <div class="page-back"></div>
@@ -378,14 +448,17 @@
 
             <!-- 1. Cover -->
             <div class="page" id="page1" style="z-index: 8;">
-                <div class="page-content cover-style text-center flex flex-col items-center justify-center">
-                    <i data-lucide="sparkles" class="w-16 h-16 mx-auto mb-8 text-purple-400 opacity-60"></i>
-                    <span class="font-sans text-[11px] tracking-[0.6em] uppercase mb-6 block font-bold text-purple-400">Save The Date</span>
-                    <h1 class="text-7xl md:text-8xl mb-8 text-purple-600 leading-tight">Clarissa <br>& Joash</h1>
-                    <div class="w-20 h-px bg-purple-200 mx-auto mb-8"></div>
-                    <p class="italic text-4xl font-light text-purple-400 mb-4">"Our Next Chapter"</p>
-                    <div class="mt-14 text-xs font-sans tracking-[0.4em] font-bold text-purple-300 uppercase">
-                        May 09 • 2026
+                <div class="page-content cover-style flex items-center justify-center border-l-8 border-purple-50 relative overflow-hidden">
+                    
+                    <div class="text-center p-4 relative z-10 pt-20">
+                        <i data-lucide="sparkles" class="w-16 h-16 mx-auto mb-8 text-purple-400 opacity-60"></i>
+                        <span class="font-sans text-[11px] tracking-[0.6em] uppercase mb-6 block font-bold text-purple-400">Save The Date</span>
+                        <h1 class="text-7xl md:text-8xl mb-8 text-purple-600 leading-tight">Clarissa <br>& Joash</h1>
+                        <div class="w-20 h-px bg-purple-200 mx-auto mb-8"></div>
+                        <p class="italic text-4xl font-light text-purple-400 mb-4">"Our Next Chapter"</p>
+                        <div class="mt-14 text-xs font-sans tracking-[0.4em] font-bold text-purple-300 uppercase">
+                            May 09 • 2026
+                        </div>
                     </div>
                 </div>
                 <div class="page-back"></div>
@@ -402,7 +475,41 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             lucide.createIcons();
+            
+            // Define colors: Lilac, Pink, White (with slight shadow for visibility)
+            const petalColors = [
+                'radial-gradient(circle at 30% 30%, #e9d5ff, #d8b4fe)', // Lilac
+                'radial-gradient(circle at 30% 30%, #fbcfe8, #f472b6)', // Pink
+                'radial-gradient(circle at 30% 30%, #ffffff, #e5e7eb)'  // White
+            ];
 
+            // --- Global Falling Petals ---
+            const petalContainer = document.getElementById('petal-container');
+            function createPetal() {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                // Randomly select color
+                petal.style.background = petalColors[Math.floor(Math.random() * petalColors.length)];
+                
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.width = Math.random() * 10 + 8 + 'px';
+                petal.style.height = Math.random() * 10 + 8 + 'px';
+                // Randomly rotate starting position
+                petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+                petal.style.animationDuration = Math.random() * 5 + 8 + 's';
+                petal.style.animationDelay = '0s';
+                petalContainer.appendChild(petal);
+                
+                // Remove petal after animation to prevent DOM clutter
+                setTimeout(() => {
+                    petal.remove();
+                }, 13000);
+            }
+            // Generate petals periodically
+            setInterval(createPetal, 400);
+
+            // --- Book Logic ---
             let currentPage = 0;
             const totalPages = 8;
             const pages = [
@@ -420,9 +527,6 @@
             // DOM IDs are page1..page8. Array index 0..7
             
             function updateZIndices() {
-                // We don't need to change Z-index dynamically for this stack effect
-                // as long as they are laid out correctly in HTML. 
-                // But we do need to manage buttons.
                 document.getElementById('prevBtn').disabled = currentPage === 0;
                 document.getElementById('nextBtn').disabled = currentPage === totalPages;
             }
@@ -447,13 +551,9 @@
 
             pages.forEach((page, index) => {
                 page.addEventListener('click', () => {
-                    // If clicking the current top page, flip it
                     if (index === currentPage) {
                         nextPage();
                     } 
-                    // If clicking a flipped page (technically underneath or to the left), flip back?
-                    // In a single stack, flipped pages are usually off screen or hidden.
-                    // But if we want to support clicking the "spine" area to go back:
                     else if (index === currentPage - 1) {
                          prevPage();
                     }
